@@ -5,11 +5,22 @@
 ---
 Code record
 ``` python
-        regions = list()
-        for left in range(0, self.max_len):
-            for right in range(left + 1, self.max_len):
-                if right - left + 1 >= self.max_region:
-                    regions.append(torch.cat([out[left], torch.mean(out[left:right], dim=0), out[right - 1]], dim=-1))
-                    # shape of each region: (batch_size, 3 * n_hidden)
-        output = torch.stack([self.region_clf(region) for region in regions], dim=0)
+    with open(bio_url, 'r', encoding='utf-8') as bio_file:
+        x = list()
+        y = list()
+        line = bio_file.readline()
+        n_layers = line.count('\t')
+        columns = [[value] for value in line.split()]
+        for line in bio_file:
+            if line != '\n':
+                line_values = line.split()
+                for i in range(n_layers):
+                    columns[i].append(line_values[i])
+
+            else:  # end of a sentence
+                x.append([sorted_idx[bisect_left(vocab, word)] for word in columns[0]])
+                length = len(columns[0])
+                if length > max_len:
+                    max_len = length
+                records = infer_records(columns[1:])
 ```
