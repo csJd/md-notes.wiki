@@ -9,3 +9,4 @@
 * [awesome-nlp](https://github.com/keon/awesome-nlp)
 * [Hyperparameter optimization for Neural Networks](http://neupy.com/2016/12/17/hyperparameter_optimization_for_neural_networks.html)
 * [pytorch lample char-lstm-crf](https://github.com/epwalsh/pytorch-crf)
+* [Python built-in time complexicy](https://wiki.python.org/moin/TimeComplexity)
